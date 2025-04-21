@@ -780,3 +780,5 @@ images.
 
 ● Postconditions: The modified content is successfully saved and updated on the
 website.
+
+[Use Case Templates.pdf](https://github.com/user-attachments/files/18815854/Use.Case.Templates.pdf)
