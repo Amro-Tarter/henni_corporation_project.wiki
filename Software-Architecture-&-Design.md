@@ -114,7 +114,7 @@ ________________________________________________________________________________
 
 # ➔ 📑Report Collection
 
-## 🎯Purpose: Handles reports submitted for moderation.
+## 🎯Purpose: Handles reports submitted by moderators.
 
 ## 🧾Fields:
 
@@ -130,7 +130,7 @@ ________________________________________________________________________________
 
 🔹 createdAt (Timestamp) — When the report was created.
 
-### 💡 This collection records guides reports on their students, detailing the reported content, reporter, status, and timestamps.
+### 💡 This collection records moderator's reports on their students, detailing the reported content, reporter, status, and timestamps.
 
 _________________________________________________________________________________________________________________________________________________________
 
