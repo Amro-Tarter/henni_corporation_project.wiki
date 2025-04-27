@@ -3,40 +3,139 @@ This system is designed to support a social and educational platform for young u
 
 
 # Architecture
-![لقطة شاشة 2025-04-27 094820](https://github.com/user-attachments/assets/14b24b80-8a42-4e87-86e3-6dcd7e84a0b4)
+![لقطة شاشة 2025-04-27 210615](https://github.com/user-attachments/assets/9c605f36-0fb9-4c11-a01b-051e2facfd3c)
 
-## ‣ Client Layer
-The Client Layer consists of the different types of users interacting with the system, including guests, registered users, and administrators. Users access the platform through their devices, initiating actions such as browsing, posting, chatting, or managing content based on their assigned roles.
+## ‣ Application Layer
+The Application Layer represents the users and the means by which they interact with the system. It consists of guests, registered users, and administrators who access the platform through desktop and mobile browsers. This layer handles user actions such as browsing, posting, chatting, and managing content according to their roles, providing a secure, responsive, and user-friendly interface for seamless interaction.
 
-## ‣ Access Layer
-The Access Layer provides the technological medium through which users interact with the system, primarily using desktop and mobile browsers. This layer ensures users can securely access services and features through a responsive and user-friendly interface.
+## ‣ Service Layer (Backend Layer)
+The Service Layer is in charge of carrying out the main tasks of the system and managing how the application works. It acts as a middleman between the Application Layer and the Data Layer. This layer processes and checks user actions, enforces access rules based on user roles (like student, moderator, or administrator), and makes sure all actions follow the platform's rules and policies.
 
-## ‣ Service Layer
-The Service Layer handles the core business logic of the system. It processes user actions according to defined workflows such as managing profiles, posts, chats, reports, and administrative tasks like user moderation and content management, ensuring that operations are executed correctly and efficiently.
+It handles important tasks like logging in, managing profiles, creating and interacting with content (such as posts, comments, chats, voice calls, and video calls), handling reports, and performing admin tasks like moderating users and assigning roles. It also ensures data stays consistent, manages interactions between different parts of the system, triggers background tasks, and handles errors and logging.
 
 ## ‣ Database Layer
 The Database Layer, powered by Firebase, is responsible for storing and managing all application data, including user profiles, posts, chat messages, reports, and media files. It provides real-time synchronization and secure data access to support smooth interactions across the platform.
 
+_________________________________________________________________________________________________________________________________________________________
+
 # Database Design
-![لقطة شاشة 2025-04-27 093114](https://github.com/user-attachments/assets/9296cc2b-fa5f-4a4c-81bc-28cba75548b8)
+![لقطة شاشة 2025-04-27 210635](https://github.com/user-attachments/assets/1b03c001-6277-4ff8-8400-ecc37ec94d0d)
 
-## ‣ Users Collection
-The Users collection stores information about each registered user on the platform. Each document represents a user and contains attributes such as user ID, name, email, role, profile image URL, and the creation timestamp. This collection serves as the central reference point for user identity across the system.
 
-## ‣ Posts Collection
-The Posts collection holds the content created by users. Each post document includes the post ID, the ID of the user who authored it, the post’s textual content, an optional media URL, a creation timestamp, and lists of likes and comments. This collection supports user-generated content sharing and engagement.
+# ➔ Users Collection
 
-## ‣ Chat Collection
-The Chat collection manages private chat sessions between users. Each chat document records the IDs of the participant users and the type of chat (e.g., private). It acts as a container for associated messages and enables real-time text communication.
+## Purpose:
+Stores all user profiles.
 
-## ‣ Message Collection
-The Message collection is a subcollection under each chat. It stores individual text messages sent during conversations, with each document containing a message ID, the sender’s user ID, the message text, and a timestamp. This structure supports efficient real-time messaging between users.
+## Fields:
 
-## ‣ Report Collection
-The Report collection records instances of user-reported content or behavior. Each report document includes a unique report ID, the ID of the user being reported, the report’s content description, the ID of the user who submitted the report, the current status (e.g., open, closed), and the timestamp of creation. It supports moderation and administrative review workflows.
+• user_id (String) — Unique identifier for each user.
 
-## ‣ Role Collection
-The Role collection stores the role assignment for users. Each document links a user ID to a role type, such as 'student', 'moderator', 'admin', or 'manager'. This separation allows flexible role management and helps control access permissions across different parts of the platform.
+• name (String) — User's full name (must be unique).
+
+• email (String) — User's email address.
+
+• role (String) — Role type (student, parent, guide, admin).
+
+• profile_image (String) — URL to the user's profile picture.
+
+• created_at (Timestamp) — Account creation date.
+
+• followers (Array of user_ids) — IDs of users following this user.
+
+• guide (String, optional) — Guide assigned to a user (if any).
+
+• parent (String, optional) — Parent assigned to a student (if any).
+
+### ⮕ This collection stores all the registered users of the platform, including their IDs, names, emails, roles, profile images, and creation timestamps. It serves as the foundation for user identity across the system.
+
+_________________________________________________________________________________________________________________________________________________________
+
+# ➔ Posts Collection
+
+## Purpose:
+Stores posts created by users.
+
+## Fields:
+
+• post_ID (String) — Unique identifier for the post.
+
+• user_Id (String) — ID of the user who created the post.
+
+• content (String) — Text content of the post.
+
+• media_Url (String, optional) — URL to attached media.
+
+• created_at (Timestamp) — Date and time the post was created.
+
+• likes (Array of user_Ids) — IDs of users who liked the post.
+
+### ⮕ This collection holds all user-created posts, containing text content, optional media, and associated likes and comments. It enables user-generated content sharing and interaction.
+
+_________________________________________________________________________________________________________________________________________________________
+
+# ➔ Comments Collection (Subcollection under each Post)
+
+## Purpose:
+ Stores comments related to a specific post.
+
+## Fields:
+
+• commentId (String) — Unique identifier for the comment.
+
+• text (String) — The content of the comment.
+
+• user_Id (String) — ID of the user who wrote the comment.
+
+• timestamp (Timestamp) — When the comment was created.
+
+### ⮕ This subcollection under each post stores individual comments, including the text, sender ID, and timestamp. It supports user interaction through post discussions.
+
+_________________________________________________________________________________________________________________________________________________________
+
+# ➔ Chat Collection
+
+## Purpose:
+ Manages private or group chats between users.
+
+## Fields:
+
+• participants (Array of user_Ids) — IDs of users in the chat.
+
+• type (String) — Chat type (Voice Call / Video / Messages).
+
+• createdAt (Timestamp) — When the chat started.
+
+• text (Array of Strings, optional) — Text messages if it’s a messaging chat.
+
+### ⮕ This collection manages private or group chats between users, recording participants and chat types. It facilitates real-time messaging and communication.
+
+_________________________________________________________________________________________________________________________________________________________
+
+# ➔ Report Collection
+
+## Purpose: Handles reports submitted for moderation.
+
+## Fields:
+
+• report_Id (String) — Unique identifier for the report.
+
+• student_Id (String) — ID of the student being reported.
+
+• content (String) — Description of the report.
+
+• guide_Id (String) — ID of the guide submitting the report.
+
+• status (String) — Current status (open, under review, closed).
+
+• createdAt (Timestamp) — When the report was created.
+
+### ⮕ This collection records guides reports on their students, detailing the reported content, reporter, status, and timestamps.
+
+_________________________________________________________________________________________________________________________________________________________
+
+
+
 
 
 
