@@ -114,7 +114,8 @@ ________________________________________________________________________________
 
 # ➔ 📑Report Collection
 
-## 🎯Purpose: Handles reports submitted by moderators.
+## 🎯Purpose:
+ Handles reports submitted by moderators.
 
 ## 🧾Fields:
 
