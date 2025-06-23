@@ -1,1 +1,1 @@
-[הצגה של מול הכיתה.docx](https://github.com/user-attachments/files/20863648/default.docx)
+[הצגה של מול הכיתה.pdf](https://github.com/user-attachments/files/20863692/default.pdf)
