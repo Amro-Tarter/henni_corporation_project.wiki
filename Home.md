@@ -1,12 +1,14 @@
-Welcome to the henni_corporation_project wiki!  
+## Welcome to the Henni Corporation Project Wiki! 
 
-About Our Project: [web development project.pdf](https://github.com/user-attachments/files/18815851/web.development.project.pdf)  
+### About Our Project
+[📄 Web Development Project (PDF)](https://github.com/user-attachments/files/18815851/web.development.project.pdf)
 
-<h3>Our Team:<h3>
-<li>
-Amro Tarter
-Mohamad Dweik
-Nazieh sayegh
-Laith Mimi
-Mohamad enaby
-<li>
+---
+
+### Our Team
+
+- **Amro Tarter**
+- **Mohamad Dweik**
+- **Nazieh Sayegh**
+- **Laith Mimi**
+- **Mohamad Enaby**
